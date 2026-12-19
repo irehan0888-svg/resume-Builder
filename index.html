@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ResumeCraft - ATS CV, Cover Letters and Job Tracker</title>
+<meta name="claude:search" content="Free career website with an ATS-friendly CV builder and templates, a cover letter generator, an interview questions bank and a job application tracker.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#667085;--brand:#2563eb;--line:#e4e7ec}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2e;--text:#e6eaf2;--muted:#98a2b3;--brand:#60a5fa;--line:#2a3347}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2e;--text:#e6eaf2;--muted:#98a2b3;--brand:#60a5fa;--line:#2a3347}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--brand);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;opacity:.9;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+nav button{border:1px solid var(--line);background:none;color:var(--text);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+nav button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+main{max-width:980px;margin:0 auto;padding:16px}
+section{display:none}
+section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 6px;font-size:19px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+textarea{min-height:80px;resize:vertical}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media (max-width:680px){.grid{grid-template-columns:1fr}}
+.btn{background:var(--brand);color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:14px;margin-top:12px;margin-right:6px}
+.btn.ghost{background:none;color:var(--brand);border:1px solid var(--brand)}
+.ad{border:1px dashed var(--muted);color:var(--muted);text-align:center;padding:18px;border-radius:10px;margin:16px 0;font-size:13px}
+.paper{background:#fff;color:#111;padding:28px;border-radius:8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;min-height:300px;overflow-wrap:anywhere}
+.paper h3{font-size:14px;border-bottom:1px solid #999;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.5px}
+.paper.modern h3{border:0;color:#2563eb}
+.paper.compact{font-size:12px;line-height:1.35}
+.paper.compact h3{margin:10px 0 4px}
+.paper .name{font-size:22px;font-weight:700}
+.paper ul{margin:4px 0 0 18px;padding:0}
+.hint{color:var(--muted);font-size:12px;margin-top:4px}
+.qcat{display:inline-block;font-size:12px;color:var(--brand);margin-bottom:4px}
+.q{border-bottom:1px solid var(--line);padding:12px 0;cursor:pointer}
+.q b{display:block;margin-bottom:2px}
+.tip{color:var(--muted);font-size:14px;margin-top:6px;display:none}
+.q.open .tip{display:block}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{padding:2px 8px;border-radius:999px;background:var(--line);font-size:12px;white-space:nowrap}
+.act button{background:none;border:0;color:var(--brand);cursor:pointer;font-size:13px;padding:0 4px}
+.aff a{display:block;padding:8px 0;color:var(--brand)}
+@media print{
+ header,nav,.noprint,.ad{display:none!important}
+ body{background:#fff}
+ .card{border:0;padding:0}
+ section{display:none}
+ section.on{display:block}
+ .paper{padding:0;min-height:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>ResumeCraft</h1>
+  <p>ATS-friendly CVs, cover letters, interview prep and job tracking, all in one place.</p>
+</header>
+<nav>
+  <button data-s="cv" class="on">CV Builder</button>
+  <button data-s="cl">Cover Letter</button>
+  <button data-s="iq">Interview Q&amp;A</button>
+  <button data-s="tr">Job Tracker</button>
+</nav>
+
+<main>
+<div class="ad noprint">Advertisement space</div>
+
+<!-- CV BUILDER -->
+<section id="cv" class="on">
+  <div class="card noprint">
+    <h2>ATS-friendly CV Builder</h2>
+    <p class="sub">Fill in your details, pick a template, then update the preview. Applicant tracking systems read single-column text best, so this builder avoids tables, images and columns.</p>
+    <div class="grid">
+      <div><label>Full name</label><input id="f_name" placeholder="Ali Khan"></div>
+      <div><label>Job title</label><input id="f_title" placeholder="Sales Executive"></div>
+      <div><label>Email</label><input id="f_email" placeholder="ali@email.com"></div>
+      <div><label>Phone</label><input id="f_phone" placeholder="+92 300 0000000"></div>
+      <div><label>Location</label><input id="f_loc" placeholder="Lahore, Pakistan"></div>
+      <div><label>Template</label>
+        <select id="tpl"><option value="classic">Classic ATS (plain)</option><option value="modern">Modern ATS (blue headings)</option><option value="compact">Compact ATS (fits one page)</option></select>
+      </div>
+    </div>
+    <label>Professional summary</label>
+    <textarea id="f_sum" placeholder="2-3 lines about your experience and strengths"></textarea>
+    <label>Experience</label>
+    <textarea id="f_exp" rows="5" placeholder="Sales Executive | ABC Ltd | 2022-2025 | Grew sales 30%; Managed 15 clients"></textarea>
+    <div class="hint">One job per line. Format: Role | Company | Dates | achievement one; achievement two</div>
+    <label>Education</label>
+    <textarea id="f_edu" placeholder="BBA, University of Punjab, 2021"></textarea>
+    <label>Skills (comma separated)</label>
+    <input id="f_skills" placeholder="MS Excel, Customer service, Urdu, English">
+    <button class="btn" onclick="buildCV()">Update preview</button>
+    <button class="btn ghost" onclick="window.print()">Print / Save as PDF</button>
+    <button class="btn ghost" onclick="saveCV()">Save draft</button>
+    <span id="cvMsg" class="hint"></span>
+  </div>
+  <div class="card">
+    <h2>Preview</h2>
+    <div id="cvOut" class="paper"><p style="color:#666">Your CV preview will appear here.</p></div>
+  </div>
+  <div class="card noprint">
+    <h2>ATS Keyword Checker</h2>
+    <p class="sub">Paste a job description. We show which important keywords are missing from your CV.</p>
+    <textarea id="kw_jd" rows="5" placeholder="Paste the job description here"></textarea>
+    <button class="btn" onclick="checkKW()">Check keywords</button>
+    <div id="kwOut" class="sub" style="margin-top:12px"></div>
+  </div>
+  <div class="card aff noprint">
+    <h2>Recommended tools</h2>
+    <p class="sub">Tools many job seekers find useful. Links are placeholders until affiliate accounts are added.</p>
+    <a href="#" rel="sponsored noopener">Professional LinkedIn Premium (affiliate)</a>
+    <a href="#" rel="sponsored noopener">Online course for certifications (affiliate)</a>
+    <a href="#" rel="sponsored noopener">Professional photo editing tool (affiliate)</a>
+  </div>
+</section>
+
+<!-- COVER LETTER -->
+<section id="cl">
+  <div class="card">
+    <h2>Cover Letter Generator</h2>
+    <p class="sub">Answer a few questions and get a draft you can edit before sending.</p>
+    <div class="grid">
+      <div><label>Your name</label><input id="c_name"></div>
+      <div><label>Company name</label><input id="c_co"></div>
+      <div><label>Job title applied for</label><input id="c_role"></div>
+      <div><label>Hiring manager (optional)</label><input id="c_hm" placeholder="Hiring Manager"></div>
+      <div><label>Tone</label>
+        <select id="c_tone"><option>Professional</option><option>Friendly</option><option>Confident</option></select>
+      </div>
+    </div>
+    <label>Your top 2-3 achievements or skills</label>
+    <textarea id="c_ach" placeholder="Managed a team of 5; improved customer satisfaction by 20%"></textarea>
+    <button class="btn" onclick="genCL()">Generate letter</button>
+  </div>
+  <div class="card">
+    <label>Draft (you can edit this)</label>
+    <textarea id="clOut" rows="14"></textarea>
+    <button class="btn ghost" onclick="copyCL()">Copy text</button>
+  </div>
+</section>
+
+<!-- INTERVIEW Q&A -->
+<section id="iq">
+  <div class="card">
+    <h2>Interview Questions Bank</h2>
+    <p class="sub">Click a question to see a tip on how to answer it.</p>
+    <label>Category</label>
+    <select id="iqCat" onchange="renderIQ()">
+      <option value="All">All</option><option>Behavioral</option><option>Technical</option><option>HR</option><option>Salary</option>
+    </select>
+    <div id="iqList" style="margin-top:8px"></div>
+  </div>
+  <div class="ad noprint">Advertisement space</div>
+</section>
+
+<!-- JOB TRACKER -->
+<section id="tr">
+  <div class="card">
+    <h2>Job Application Tracker</h2>
+    <p class="sub">Track every application. Click "Next" to move a job to the next status. Data is saved in this browser.</p>
+    <div class="grid">
+      <div><label>Company</label><input id="j_co"></div>
+      <div><label>Role</label><input id="j_role"></div>
+      <div><label>Date applied</label><input id="j_date" type="date"></div>
+      <div><label>Job link (optional)</label><input id="j_link"></div>
+    </div>
+    <button class="btn" onclick="addJob()">Add application</button>
+    <p class="sub" id="stats" style="margin-top:14px"></p>
+    <button class="btn ghost" onclick="exportCSV()">Copy as CSV</button>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Company</th><th>Role</th><th>Date</th><th>Status</th><th></th></tr></thead>
+        <tbody id="jt"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Navigation
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.s));
+});
+
+// CV builder
+function buildCV() {
+  const v = id => $(id).value.trim();
+  const exp = v('f_exp').split('\n').filter(Boolean).map(line => {
+    const p = line.split('|').map(x => x.trim());
+    const bullets = (p[3] || '').split(';').map(x => x.trim()).filter(Boolean);
+    return `<div style="margin-bottom:8px"><b>${esc(p[0])}</b>${p[1] ? ' - ' + esc(p[1]) : ''}<br><i>${esc(p[2] || '')}</i>` +
+      (bullets.length ? '<ul>' + bullets.map(b => `<li>${esc(b)}</li>`).join('') + '</ul>' : '') + '</div>';
+  }).join('');
+  const skills = v('f_skills').split(',').map(s => s.trim()).filter(Boolean).join(', ');
+  const contact = [v('f_email'), v('f_phone'), v('f_loc')].filter(Boolean).map(esc).join(' | ');
+  const edu = v('f_edu').split('\n').filter(Boolean).map(l => `<div>${esc(l)}</div>`).join('');
+  $('cvOut').className = 'paper ' + $('tpl').value;
+  $('cvOut').innerHTML =
+    `<div class="name">${esc(v('f_name')) || 'Your Name'}</div>` +
+    `<div>${esc(v('f_title'))}</div><div>${contact}</div>` +
+    (v('f_sum') ? `<h3>Summary</h3><p>${esc(v('f_sum'))}</p>` : '') +
+    (exp ? `<h3>Experience</h3>${exp}` : '') +
+    (edu ? `<h3>Education</h3>${edu}` : '') +
+    (skills ? `<h3>Skills</h3><p>${esc(skills)}</p>` : '');
+}
+
+// Saved CV draft
+const CV_FIELDS = ['f_name','f_title','f_email','f_phone','f_loc','tpl','f_sum','f_exp','f_edu','f_skills'];
+function saveCV() {
+  const data = {};
+  CV_FIELDS.forEach(id => data[id] = $(id).value);
+  try { localStorage.setItem('rc_cv', JSON.stringify(data)); $('cvMsg').textContent = 'Draft saved in this browser.'; }
+  catch (e) { $('cvMsg').textContent = 'Could not save in this browser.'; }
+}
+function loadCV() {
+  try {
+    const data = JSON.parse(localStorage.getItem('rc_cv') || 'null');
+    if (data) CV_FIELDS.forEach(id => { if (data[id] !== undefined) $(id).value = data[id]; });
+  } catch (e) {}
+  buildCV();
+}
+
+// ATS keyword checker
+const STOP = new Set(['with','that','this','from','have','will','your','about','their','they','were','been','also','must','should','experience','work','team','years','year','ability','strong','good','role','using','other','such','more','into','over','able','including','skills']);
+function checkKW() {
+  const jd = $('kw_jd').value.toLowerCase();
+  const cv = $('cvOut').textContent.toLowerCase();
+  if (!jd.trim()) { $('kwOut').textContent = 'Paste a job description first.'; return; }
+  if (cv.indexOf('your cv preview will appear here') !== -1) { $('kwOut').textContent = 'Fill in and update the CV preview first (CV Builder tab).'; return; }
+  const all = jd.match(/[a-z][a-z+#.-]{3,}/g) || [];
+  const freq = {};
+  all.forEach(w => freq[w] = (freq[w] || 0) + 1);
+  const top = [...new Set(all)].filter(w => !STOP.has(w)).sort((a, b) => freq[b] - freq[a]).slice(0, 25);
+  const missing = top.filter(w => cv.indexOf(w) === -1);
+  const pct = top.length ? Math.round(100 * (top.length - missing.length) / top.length) : 0;
+  $('kwOut').innerHTML = '<b>Match: ' + pct + '%</b><br>' + (missing.length ? 'Missing keywords: ' + missing.map(esc).join(', ') + '. Add them only where they truthfully match your experience.' : 'Good match! Most key terms appear in your CV.');
+}
+
+// Tracker export
+async function exportCSV() {
+  if (!jobs.length) { alert('No applications to export.'); return; }
+  const rows = [['Company','Role','Date','Status','Link']].concat(jobs.map(j => [j.company, j.role, j.date, j.status, j.link || '']));
+  const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+  try { await navigator.clipboard.writeText(csv); alert('CSV copied. Paste it into Excel or Google Sheets.'); }
+  catch (e) { alert(csv); }
+}
+
+// Cover letter
+function genCL() {
+  const v = id => $(id).value.trim();
+  const greet = v('c_hm') ? `Dear ${v('c_hm')},` : 'Dear Hiring Manager,';
+  const tones = {
+    Professional: 'I am writing to express my interest in',
+    Friendly: 'I am excited to apply for',
+    Confident: 'I am confident I would be a strong fit for'
+  };
+  const achLines = v('c_ach').split(/[\n;]/).map(s => s.trim()).filter(Boolean);
+  const ach = achLines.length ? achLines.map(a => `- ${a}`).join('\n') : '- [Add a relevant achievement]';
+  $('clOut').value =
+`${greet}
+
+${tones[$('c_tone').value]} the ${v('c_role') || '[Job Title]'} position at ${v('c_co') || '[Company Name]'}. My background has prepared me to contribute from the first day, and I am eager to bring my skills to your team.
+
+Some highlights of my experience:
+${ach}
+
+I would welcome the opportunity to discuss how my background matches your needs. Thank you for your time and consideration.
+
+Sincerely,
+${v('c_name') || '[Your Name]'}`;
+}
+async function copyCL() {
+  try { await navigator.clipboard.writeText($('clOut').value); alert('Copied!'); }
+  catch (e) { $('clOut').select(); alert('Press Ctrl+C to copy.'); }
+}
+
+// Interview bank
+const QUESTIONS = [
+  {c:'Behavioral', q:'Tell me about yourself.', t:'Give a 60-second summary: current role, 2 key achievements, and why you want this job.'},
+  {c:'Behavioral', q:'Describe a time you handled a difficult coworker or customer.', t:'Use STAR: Situation, Task, Action, Result. Focus on what you did and the outcome.'},
+  {c:'Behavioral', q:'What is your biggest weakness?', t:'Pick a real weakness you are improving on, and explain the steps you are taking.'},
+  {c:'Behavioral', q:'Tell me about a time you missed a deadline.', t:'Be honest, explain what caused it, what you learned, and how you prevent it now.'},
+  {c:'Technical', q:'Walk me through how you would solve a problem in your field.', t:'Explain your process step by step: understand, plan, act, check. Use a real example.'},
+  {c:'Technical', q:'What tools or software are you most comfortable with?', t:'Name tools you have used in real work and mention a result you got with them.'},
+  {c:'Technical', q:'How do you keep your skills up to date?', t:'Mention courses, certifications, books or projects. Show you learn continuously.'},
+  {c:'HR', q:'Why do you want to leave your current job?', t:'Stay positive. Talk about growth and new challenges, not complaints about your employer.'},
+  {c:'HR', q:'Where do you see yourself in five years?', t:'Show ambition that matches the role and the company, without sounding like you want to leave quickly.'},
+  {c:'HR', q:'Why should we hire you?', t:'Match 2-3 of your strengths directly to the job description requirements.'},
+  {c:'Salary', q:'What are your salary expectations?', t:'Research the market first. Give a range, and say it is flexible based on the full package.'},
+  {c:'Salary', q:'Are you open to negotiation?', t:'Say yes, and explain that you are looking for a fair offer that reflects your skills.'},
+  {c:'Behavioral', q:'Describe a time you led a team or project.', t:'Explain your role, how you motivated people, the obstacles you faced, and the measurable result.'},
+  {c:'Technical', q:'How do you measure success in your work?', t:'Name 2-3 specific metrics or targets and give an example where you improved one of them.'},
+  {c:'HR', q:'Do you have any questions for us?', t:'Always ask 1-2 questions about the team, success in the role, or next steps. Never say no questions.'}
+];
+function renderIQ() {
+  const cat = $('iqCat').value;
+  $('iqList').innerHTML = QUESTIONS.filter(x => cat === 'All' || x.c === cat).map(x =>
+    `<div class="q" onclick="this.classList.toggle('open')"><span class="qcat">${esc(x.c)}</span><b>${esc(x.q)}</b><div class="tip">Tip: ${esc(x.t)}</div></div>`
+  ).join('');
+}
+renderIQ();
+loadCV();
+
+// Job tracker
+const STATUSES = ['Applied', 'Interview', 'Offer', 'Rejected'];
+let jobs = [];
+try { jobs = JSON.parse(localStorage.getItem('rc_jobs') || '[]'); } catch (e) { jobs = []; }
+function saveJobs() { try { localStorage.setItem('rc_jobs', JSON.stringify(jobs)); } catch (e) {} }
+function addJob() {
+  const co = $('j_co').value.trim(), role = $('j_role').value.trim();
+  if (!co || !role) { alert('Please enter company and role.'); return; }
+  jobs.push({company: co, role: role, date: $('j_date').value || new Date().toISOString().slice(0, 10), link: $('j_link').value.trim(), status: 'Applied'});
+  ['j_co', 'j_role', 'j_link'].forEach(id => $(id).value = '');
+  saveJobs(); renderJobs();
+}
+function nextStatus(i) {
+  jobs[i].status = STATUSES[(STATUSES.indexOf(jobs[i].status) + 1) % STATUSES.length];
+  saveJobs(); renderJobs();
+}
+function delJob(i) { jobs.splice(i, 1); saveJobs(); renderJobs(); }
+function renderJobs() {
+  $('jt').innerHTML = jobs.length ? jobs.map((j, i) =>
+    `<tr><td>${esc(j.company)}</td><td>${esc(j.role)}</td><td>${esc(j.date)}</td>` +
+    `<td><span class="pill">${esc(j.status)}</span></td>` +
+    `<td class="act"><button onclick="nextStatus(${i})">Next</button><button onclick="delJob(${i})">Delete</button></td></tr>`
+  ).join('') : '<tr><td colspan="5">No applications yet.</td></tr>';
+  const counts = {};
+  jobs.forEach(j => counts[j.status] = (counts[j.status] || 0) + 1);
+  $('stats').textContent = `Total: ${jobs.length}  |  ` + STATUSES.map(s => `${s}: ${counts[s] || 0}`).join('  |  ');
+}
+renderJobs();
+</script>
+</body>
+</html>
